@@ -1,214 +1,187 @@
-# Demo 2: Fraud and Claims Management - SAS Code and Data Migration Validation Workflow
+## Demo 2: SAS Report Migration Validation
 
-## Scenario
-CNB's monthly Fraud Claims Summary Report is partially migrated to a new data environment. Some
-table and column references were updated, some were missed, and one old column was quietly kept
-around during the cutover - frozen, unmonitored, and silently wrong. The report still runs without
-error. It just produces numbers nobody has checked.
+**Duration:** 25 minutes
 
-## Duration
-25 minutes (Part A, required) + 10 minutes optional (Parts B-C, if time and interest allow)
+**Persona:** Lead Analytics Consultant, Cornerstone National Bank (CNB)
 
-## Persona
-Lead Analytics Consultant, Cornerstone National Bank (CNB)
+### Scenario
 
-## Business objective
-Run the full code-and-data validation workflow against a report that "looks migrated" but has not
-actually been validated - that alone is a complete, successful demo. As an **optional** next step,
-document the workflow as a reusable skill so the same process covers the next report migration,
-not just this one.
+A fictional fraud and claims report has been partially migrated to a new data environment. The SAS program runs, but some references or calculations may still produce incorrect results. Your task is to identify and document the issues before the report is trusted.
 
-## Why this demo is structured differently
-Like the bulletin-impact demo, this is workflow first, with an **optional** skill definition
-second, and an **optional** agent sketch last - not a lesson in prompt-writing. Part A is complete
-and successful on its own; nothing past Part A is required. The twist here is that the bug is
-**silent**: the code runs and returns a result set that looks plausible. The value of a systematic
-workflow is catching exactly this kind of error, which a quick glance at output would not reveal.
+### Before you start
 
-## Learning objectives
-- Review code against a business-logic requirements document, not just against itself.
-- Cross-reference code against a structured data dictionary using the built-in **Analyst** agent.
-- Distinguish an error that will crash from an error that will silently return wrong numbers.
-- Validate every finding against its exact source before recommending a code change.
-- Optionally, document the validation process as a reusable skill that generalizes across report
-  migrations.
-- Treat both the skill definition and the agent sketch as optional.
+Upload these files to an approved Microsoft 365 location. Before each prompt, attach or reference the files listed for that step.
 
-## Approved applications
-Copilot Chat, Word, Excel
+- [SAS report program](CNB_Fraud_Claims_Monthly_Report.sas)
+- [New data environment dictionary](CNB_New_Data_Environment_Data_Dictionary.xlsx)
+- [Business logic requirements](CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx)
+- [Validation request correspondence](Report_Validation_Request_Correspondence.docx)
+- [Code validation report template](Code_Validation_Report_Template.docx)
 
-## Agent
-Copilot Chat for the code review step. The built-in **Analyst** agent for cross-referencing the
-code against the Excel data dictionary - this is exactly the quantitative, structured-data task
-Analyst is built for. Idea Coach is optional for the challenge step. Part B (skill definition) and
-Part C (agent sketch) are both optional and conceptual only.
+Use **Copilot Chat** and the built-in **Analyst** agent. If Copilot cannot access the SAS file, open it as text and paste its contents into the conversation. Confirm that Copilot can access the other referenced files before relying on its response.
 
-## Required files
-- [CNB_Fraud_Claims_Monthly_Report.sas](CNB_Fraud_Claims_Monthly_Report.sas)
-- [CNB_New_Data_Environment_Data_Dictionary.xlsx](CNB_New_Data_Environment_Data_Dictionary.xlsx)
-- [CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx](CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx)
-- [Report_Validation_Request_Correspondence.docx](Report_Validation_Request_Correspondence.docx)
-- [Code_Validation_Report_Template.docx](Code_Validation_Report_Template.docx)
+All materials are fictional. Outputs and proposed code changes require human review and testing.
 
-## Environment preparation
-Stage all five resource files in an approved Microsoft 365 file location. Open the SAS file (as
-text), the data dictionary, the requirements document, and the template before the demo. Keep
-outputs labeled: **DRAFT - PRELIMINARY ANALYSIS - REQUIRES HUMAN REVIEW**.
+### Step 1: Get a baseline review - 3 minutes
 
-## Demo storyline
-Part A reviews the code against both the new data dictionary and the business logic requirements,
-challenges the first read, validates every finding against its exact source, and creates a
-validation report - this is a complete demo on its own. Part B (optional) documents the review
-process as a reusable skill. Part C (optional) is a conceptual sketch of a validation agent.
+In **Copilot Chat**, reference or paste the contents of:
 
----
+- `CNB_Fraud_Claims_Monthly_Report.sas`
 
-## Part A: Run the workflow
-
-### A1. Weak prompt (baseline)
-```text
-Does this SAS code look okay?
-```
-
-### A2. Structured code review against the data dictionary (ground, with the Analyst agent)
-Switch to the **Analyst** agent for this step - cross-referencing code against a structured data
-dictionary is exactly the kind of task it is built for.
-```text
-Goal: Review CNB_Fraud_Claims_Monthly_Report.sas line by line and check every table and column reference against CNB_New_Data_Environment_Data_Dictionary.xlsx. Context: I am the Lead Analytics Consultant validating a partially migrated report before it runs against the new data environment. Source: Use only the SAS file and the Table Mapping, Column Mapping, and Region Code Crosswalk tabs. Expectations: Return a table with columns Code Reference, Old or New Name Used, Data Dictionary Status, Issue (if any), and Recommended Fix. Flag any column that is marked Deprecated in the dictionary even if the code runs without error.
-```
-
-### A3. Business-logic validation
-```text
-Goal: Validate the code's calculation logic against CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx. Context: Same review. Source: Use the SAS file and the requirements document only. Expectations: For each metric in the requirements document, state whether the code's logic matches, partially matches, or does not match the requirement, and explain exactly why. Pay particular attention to how still-open claims are handled in any days-to-process or days-open calculation.
-```
-
-### A4. Challenge
-```text
-Challenge both findings so far. The code runs without a SQL error - does that mean it is correct? Specifically check whether any column reference could be silently using stale or deprecated data rather than failing outright. Identify anything else that could be missed by someone who only checks whether the code executes successfully.
-```
-
-### A5. Validate
-```text
-Validate the full set of findings. For each issue, cite the exact SAS line, data dictionary row, or requirements-document sentence it is based on, and label it as a Sourced Fact, an AI Interpretation, or a Human Decision still required (for example, which fix the data engineering team should actually implement). List anything you are not fully certain about.
-```
-
-### A6. Create
-```text
-Using only the validated findings, draft the validation report using Code_Validation_Report_Template.docx as the structure. In the implementation checklist, separate changes that would cause the code to fail loudly from changes that would silently fix wrong numbers. Put DRAFT - PRELIMINARY ANALYSIS - REQUIRES HUMAN REVIEW at the top.
-```
-
-### A7. Communicate
-```text
-Draft a short email back to Keisha Robillard summarizing what was found, what needs to change before this report can be trusted, and what you still need from data engineering to confirm the fix.
-```
-
----
-
-## Part B (Optional): Define it as a reusable skill
-This part is optional - completing Part A alone is a full, successful demo. Use Part B if time and
-audience interest allow for moving from a proven workflow to a documented, reusable skill.
-```text
-We just reviewed one report using a fixed process: check every table and column reference against the data dictionary, validate the calculation logic against the business-logic requirements, specifically test for silent data issues rather than just crashes, validate every finding against its source, and produce a structured validation report. Document this as a named, reusable skill definition: Skill Name, Trigger, Required Inputs, Step-by-Step Instructions, Fixed Output Schema, Guardrails, and Owner - written so any analyst on the team could follow it for the next report migration, not just this one.
-```
+Then enter:
 
 ```text
-Pressure-test the skill definition: would it still work for a report written in a different language, against a different data dictionary, with a different kind of silent bug? Tighten the wording anywhere it is quietly specific to this one SAS report.
+Review CNB_Fraud_Claims_Monthly_Report.sas. Does the code look correct?
 ```
 
-**Expected artifact:** a named skill definition (for example, "Report Migration Validation Skill
-v1") that explicitly calls out checking for silent, non-crashing errors - not just syntax errors -
-as a required step, not an afterthought.
+Keep this conversation open. The next steps will check the code against its source requirements rather than relying on this first impression.
 
-## Part C: Sketch it as an agent (optional, forward-looking)
+### Step 2: Cross-reference the data dictionary - 5 minutes
+
+Open the built-in **Analyst** agent. Reference or paste the SAS program and attach:
+
+- `CNB_Fraud_Claims_Monthly_Report.sas`
+- `CNB_New_Data_Environment_Data_Dictionary.xlsx`
+
 ```text
-Optional: Sketch a lightweight shared agent based on the skill definition from Part B, if custom agents are available in our environment. Include a name, a one-sentence description, instructions encoding the same trigger/steps/schema/guardrails, the knowledge sources it would need (data dictionaries, requirements documents), and two or three sample prompts a teammate could use. Flag what would need data engineering or IT review before this goes beyond a sketch.
+Act as a Lead Analytics Consultant reviewing a partially migrated SAS report.
+
+Check every table and column reference in CNB_Fraud_Claims_Monthly_Report.sas against CNB_New_Data_Environment_Data_Dictionary.xlsx. Use the Table Mapping, Column Mapping, and Region Code Crosswalk sheets.
+
+Return a table with:
+- SAS code reference
+- Table or column name used
+- Data dictionary status and supporting sheet and row
+- Potential issue
+- Proposed follow-up or correction
+
+Flag deprecated or legacy columns even if they still exist and the code runs. Check whether region-code values match the new environment.
+
+Distinguish source facts from your interpretations. Identify missing or ambiguous mappings rather than guessing.
 ```
 
-**Facilitator note:** do not build or deploy an actual agent live unless the environment is
-confirmed to support it.
+Copy the Analyst response. Return to the original **Copilot Chat** conversation and paste it there for the remaining steps.
 
----
+### Step 3: Check business logic - 5 minutes
 
-## Prompt-stringing transitions
-1. Weak prompt (A1) to Analyst-agent structured code review (A2)
-2. Code review (A2) to business-logic validation (A3)
-3. Both findings (A2-A3) to the silent-error challenge (A4)
-4. Challenged findings (A4) to validation (A5)
-5. Validated findings (A5) to the validation report (A6)
-6. Validation report (A6) to stakeholder communication (A7)
-7. The proven workflow (A1-A7) to a documented skill definition (B1-B2)
-8. The documented skill (B1-B2) to an agent sketch (C1)
+In the original chat, reference:
 
-## Expected output after each major step
-- A2 should flag STAT_CD as Deprecated per the data dictionary, note that it still exists in
-  FRAUD_CLAIMS as a frozen legacy column, and recommend joining to FRAUD_CLAIMS_DISPOSITION for the
-  authoritative CLAIM_STATUS field instead.
-- A2 should also flag that REGION_CODE values must match the new alpha codes (NE/SE/MW/SW/W), not
-  the old numeric codes, per the Region Code Crosswalk tab.
-- A3 should identify that the AVG() calculation silently drops still-open claims (null
-  CLAIM_CLOSE_DATE produces a missing DATDIF result), violating the requirement that open claims
-  use days-open-to-date instead of being excluded.
-- A4 should explicitly state that the code executing without a SQL error does not mean the STAT_CD
-  reference is correct - it is a silent data problem, not a syntax problem.
-- A6's validation report should clearly separate "will cause a visible failure" issues from
-  "will silently produce wrong numbers" issues in the implementation checklist.
-- B1 should produce a skill definition that explicitly instructs checking for silently-wrong
-  columns, not only confirming the code runs.
+- `CNB_Fraud_Claims_Monthly_Report.sas`
+- `CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx`
 
-## Facilitator talking points
-- The headline risk in this demo is not a crash - it is a report that looks fine and is wrong.
-- Analyst is the right tool for cross-referencing code against structured dictionary data; plain
-  chat is fine for the business-logic read, which is closer to a reading-comprehension task.
-- A workflow that only checks "does it run" will never catch this bug. A workflow that checks
-  "does every reference match the authoritative dictionary" will.
+```text
+Compare CNB_Fraud_Claims_Monthly_Report.sas with CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx.
 
-## Validation checkpoints
-- Validate source: confirm the exact SAS file, dictionary tabs, and requirements document were
-  used.
-- Validate facts: trace every issue to a specific line, row, or sentence.
-- Validate calculations: confirm how AVG() behaves with missing values before accepting any
-  average-based finding.
-- Validate assumptions: mark anything about data engineering's actual migration intent as an
-  assumption, not a fact.
-- Validate completeness: confirm both the column-level and logic-level findings were captured.
-- Validate reusability: confirm the Part B skill definition is not quietly SAS-specific.
+For each required metric, show:
+- The business requirement
+- The relevant SAS code
+- Whether the logic appears to match, partially match, or not match
+- The reason for your assessment
+- Any open question or proposed follow-up
 
-## Responsible AI notes
-Copilot drafts. Humans verify, refine, and decide. Do not deploy a code change to a production
-reporting pipeline based solely on this review. Data engineering and a qualified reviewer must
-confirm and test any fix before it goes live.
+Pay particular attention to how still-open claims are handled in days-to-process or days-open calculations.
 
-## Troubleshooting
-- If Copilot says the code "looks fine" without checking the dictionary, explicitly ask it to
-  cross-reference every column name against the Column Mapping tab before concluding anything.
-- If the Analyst agent does not engage with the data dictionary, confirm the workbook is staged
-  and referenced by its exact file and sheet names.
-- If the business-logic finding is unclear, ask Copilot to quote the exact requirement sentence
-  before accepting the gap.
+Cite the relevant code and requirement for each finding. Do not claim that a proposed fix has been tested or deployed.
+```
 
-## Recovery path
-Use the supplied SAS file, data dictionary, requirements document, and template directly. Narrate
-the transition from "it runs" to "it runs and is still wrong."
+### Step 4: Challenge and validate - 4 minutes
 
-## Shortened demonstration path
-If short on time, running A2, A4, A5, and A6 is already a complete, successful demo on its own.
-Parts B and C are both optional - skip them entirely, or narrate what they would produce rather
-than running them live.
+**Reference all three files:**
 
-## Final deliverable
-**Required (Part A):** structured code-reference findings, business-logic validation findings, a
-validation register separating sourced fact from assumption, a validation report with a
-loud-failure-versus-silent-failure implementation checklist, and a stakeholder email. **Optional
-(Parts B-C):** a documented skill definition and an agent sketch.
+- `CNB_Fraud_Claims_Monthly_Report.sas`
+- `CNB_New_Data_Environment_Data_Dictionary.xlsx`
+- `CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx`
 
-## Key takeaway
-Code that runs without error is not the same as code that is correct. A systematic workflow that
-checks every reference against an authoritative dictionary catches silent errors that a casual
-read, or a casual run, will not.
+```text
+Challenge the code-review and business-logic findings in this conversation.
 
-## Relative links to resource files
-- [CNB_Fraud_Claims_Monthly_Report.sas](CNB_Fraud_Claims_Monthly_Report.sas)
-- [CNB_New_Data_Environment_Data_Dictionary.xlsx](CNB_New_Data_Environment_Data_Dictionary.xlsx)
-- [CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx](CNB_Fraud_Claims_Report_Business_Logic_Requirements.docx)
-- [Report_Validation_Request_Correspondence.docx](Report_Validation_Request_Correspondence.docx)
-- [Code_Validation_Report_Template.docx](Code_Validation_Report_Template.docx)
+Check specifically:
+- Whether code that runs successfully could still use a stale or deprecated column
+- Whether old region codes could produce incorrect results in the new environment
+- Whether calculations omit open claims when the requirements say they should be included
+- Whether any proposed correction lacks supporting evidence
+
+For each material finding, cite the relevant SAS code, dictionary sheet and row, or requirements text. Label it as a sourced fact, AI interpretation, or human decision. Separate potential visible failures from issues that could silently produce incorrect numbers.
+
+Identify uncertainties and testing needed. Do not claim you executed the program unless you actually did.
+```
+
+**Human checkpoint:** Check the findings against the three source files. Treat suggested fixes as proposals for data engineering to review and test.
+
+### Step 5: Create the validation report - 5 minutes
+
+**Reference:**
+
+- `Code_Validation_Report_Template.docx`
+- The SAS program, data dictionary, and business logic requirements
+
+```text
+Using the verified findings and corrections in this conversation, draft a report using Code_Validation_Report_Template.docx.
+
+Include:
+- A concise executive summary
+- Table and column mapping findings
+- Business-logic findings
+- Risks and open questions
+- An implementation checklist
+- Recommended validation and testing
+
+In the checklist, separate potential visible failures from issues that could silently produce incorrect numbers. Cite the source code, dictionary, or requirements for material claims. Mark uncertain conclusions and proposed fixes clearly.
+
+Label the report: DRAFT - PRELIMINARY ANALYSIS - REQUIRES HUMAN REVIEW.
+```
+
+Open the template in Word, save a working copy, and place the draft in its appropriate sections.
+
+### Step 6: Draft a status update - 3 minutes
+
+**Reference:**
+
+- `Report_Validation_Request_Correspondence.docx`
+- The reviewed validation report created in Step 5, or the SAS program, dictionary, and requirements
+
+```text
+Using the verified findings in this conversation and Report_Validation_Request_Correspondence.docx for context, draft a concise email to Keisha Robillard.
+
+Summarize:
+- The most important issues found
+- What needs review or correction before the report can be trusted
+- What data engineering needs to confirm and test
+- Any open questions
+
+Do not invent commitments, test results, dates, or recipient details. Label the email as a draft for human review and do not send it.
+```
+
+### What to check
+
+- Deprecated references are identified even if the program runs.
+- Region-code mappings are checked against the new environment.
+- Open-claim calculations are checked against the business requirements.
+- Findings cite the code, dictionary, or requirements.
+- Proposed fixes are reviewed and tested before production use.
+
+### Optional: Define a reusable skill
+
+Use the same conversation and reference the reviewed validation report if needed.
+
+```text
+Turn the report-migration validation workflow we just completed into a reusable skill definition.
+
+Include a name, purpose, trigger, required inputs, steps, output schema, source-validation checks, and human-review guardrails. Generalize it so it can be used for other programming languages, reports, and data dictionaries.
+
+Identify approvals and testing needed before using the skill in a live banking environment.
+```
+
+### Optional: Sketch a custom agent
+
+Use the same conversation and reference the reviewed validation report if needed. This exercise does not require the optional skill step.
+
+```text
+Draft a design for a custom agent that helps an analytics team validate report migrations.
+
+Provide a name, description, instructions, suggested knowledge sources, three example prompts, and guardrails for citations, missing information, sensitive data, code execution, and human approval. The agent must not deploy code or claim a fix is tested without evidence.
+
+Identify approvals needed before deployment.
+```
+
+**Guardrail:** Copilot assists with review; data engineering and a qualified reviewer must validate and test changes before deployment.
