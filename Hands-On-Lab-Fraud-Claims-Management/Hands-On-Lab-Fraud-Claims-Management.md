@@ -1,166 +1,159 @@
-# Hands-On Lab: Fraud and Claims Management
+# Lab 1: Fraud and Claims Management
 
-## Duration
-25 minutes
+**Duration:** 25 minutes
 
-## Persona
-Lead Business Execution Consultant, Cornerstone National Bank (CNB)
-
-## How this lab works
-This lab runs a single scenario end to end: extract, cross-reference, challenge, validate,
-create, communicate - then document the result as a reusable skill. You will apply the exact
-workflow from Demo 1 (Bulletin Impact Workflow) to a **new fictional advisory you have not seen
-before**, to prove to yourself that the pattern generalizes beyond the specific bulletin a trainer
-walked you through.
-
-Creating or sketching a custom **agent** is an optional stretch step at the end - it is not
-required to complete the lab. The core lab uses only standard Copilot surfaces (Chat, Word, Excel)
-plus the built-in **Analyst** agent for the Excel cross-reference step.
-
-> **Note for Lead Analytics Consultant and Lead Internal Fraud Program & QA Specialist
-> participants:** this lab focuses on one persona's scenario, but the underlying pattern - run a
-> fixed workflow, then optionally document it as a skill - is identical to what your own demo
-> showed or would show. If you completed Demo 2 (Code and Data Migration Validation), you have
-> already seen this same shape applied to your own job function. If your job function is Lead
-> Internal Fraud Program & QA Specialist, the same Workflow -> optional Skill pattern applies
-> directly to policy-to-procedure review, even though it is not covered as a separate demo in this
-> package; use this lab to practice the pattern on unfamiliar material either way.
+**Persona:** Lead Business Execution Consultant, Cornerstone National Bank (CNB)
 
 ## Scenario
-A new fictional card-network advisory lands on your desk: Solstice Payments Network Advisory
-SPN-2027-0063, covering a dispute-filing-window reduction and a new fraud-liability shift for
-card-not-present transactions. This is a **different bulletin from a different fictional network**
-than the one used in the trainer demonstration - you are applying the same workflow to material
-you have not seen before, to prove to yourself that it actually generalizes.
 
-## Business objective
-Run the same workflow you just watched - extract, cross-reference, challenge, validate, create,
-communicate - against a new advisory, then document it as a reusable skill. Prove the pattern
-holds on unfamiliar material, not just the bulletin you watched a trainer use.
+CNB has received fictional Solstice Payments Network Advisory SPN-2027-0063. You need to assess its effect on dispute filing and fraud liability, identify impacted programs, and prepare a decision-ready brief.
 
-## Learning objectives
-- Apply a fixed, repeatable extraction schema to a bulletin you have not seen before.
-- Use the built-in **Analyst** agent to cross-reference a text advisory against structured Excel
-  data, rather than defaulting to plain Copilot Chat for a quantitative task.
-- Find a buried scope exception on your own, without a trainer pointing it out.
-- Validate findings against exact sources before creating an artifact.
-- Reuse an existing template to prove a documented skill generalizes across source documents.
-- Treat the agent sketch as optional - know what "good enough for today" looks like if you run
-  out of time.
+You will use Copilot Chat and the built-in **Analyst** agent to extract requirements, cross-reference program data, challenge the findings, and draft communications.
 
-## Prerequisites
-- Resource files staged in an approved Microsoft 365 file location.
-- Access to Microsoft 365 Copilot Chat, Word, Excel, and the **Analyst** agent.
+## Before you start
 
-## Required files
-- [Lab_Solstice_Network_Advisory_SPN-2027-0063.docx](Lab_Solstice_Network_Advisory_SPN-2027-0063.docx)
-- [Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx](Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx)
-- [Lab_Solstice_Distribution_Correspondence.docx](Lab_Solstice_Distribution_Correspondence.docx)
-- [Bulletin_Impact_Brief_Template.docx](Bulletin_Impact_Brief_Template.docx) (the **same** template from the demo - reused on purpose)
+Have access to Microsoft 365 Copilot Chat, Word, Excel, and the **Analyst** agent. Stage these fictional files in an approved Microsoft 365 location:
 
-## Approved applications and agents
-Copilot Chat, Word, Excel, and the **Analyst** agent. Idea Coach is optional for the challenge
-step if you want a second perspective. **Using or sketching a custom agent is optional and is not
-required to complete this lab** - see the stretch section at the end.
-
-## Step 1: Extract (6 minutes)
-Open the advisory and apply the same fixed eight-field schema from the demo. Do not just
-summarize - extract.
-
-Focus on:
-- Every date in the advisory, not only the headline dispute-window date.
-- The exact wording of Section 8, not just its first sentence.
-- Which column each requirement belongs in: date, product, dispute impact, liability impact,
-  action, owner, dependency, open question.
-
-## Step 2: Cross-reference with the Analyst agent (5 minutes)
-Switch to the **Analyst** agent for this step - it is built for exactly this kind of quantitative,
-Excel-grounded reasoning, rather than plain chat.
-
-Focus on:
-- Which CNB programs accept card-not-present transactions and therefore fall under Section 6.
-- Which programs the tracker already flags "At Risk" in the Readiness_Flag column, and whether
-  that matches your own read of the advisory.
-- Whether any program with recurring or subscription billing was assumed excluded under Section
-  8.1 - and whether that assumption survives a full read of Section 8.2.
-
-## Step 3: Challenge and validate (6 minutes)
-Ask Copilot Chat or Idea Coach to challenge your Step 1-2 conclusions specifically on the Section
-8 exception. Then validate every remaining claim against its exact source.
-
-Human-validation checkpoint: before drafting anything, confirm which programs are genuinely
-excluded (no card-not-present channel at all) versus merely excluded from the dispute-window
-change but still on the hook for the fraud-liability-shift requirement.
-
-## Step 4: Create (4 minutes)
-Carry only validated findings into Word. Use **Bulletin_Impact_Brief_Template.docx** - the same
-template from the demo - and confirm it still works even though the source material is completely
-different. Make sure Section 7 (Implementation Checklist) and Section 8 (Resource Intake
-Requirements) stay distinct, not blended together.
-
-## Step 5: Communicate (2 minutes)
-Draft a short internal email to Sergio Alvarado summarizing dates, affected programs, owners, and
-open questions, plus a brief readiness-confirmation note for your dispute processor.
-
-## Step 6: Define the skill (2 minutes)
-This is the step that matters most for today's goal. Ask Copilot to document what you just did as
-a named, reusable skill: trigger, required inputs, steps, fixed output schema, and guardrails.
-Compare it to the skill definition from the demo - are they close enough that one documented skill
-could realistically handle both bulletins? If not, note what would need to change.
-
-## Completion criteria
-- One structured extraction using the fixed eight-field schema.
-- One Analyst-agent cross-reference against the tracker.
-- One challenge-and-validation pass that explicitly addresses the Section 8 exception.
-- One brief drafted from the reused template, with a distinct checklist and intake request.
-- One internal communication and one processor note.
-- One documented skill definition, compared against the demo's.
-
-## Expected business outcome
-A preliminary, reviewable Bulletin Impact Brief for Advisory SPN-2027-0063, plus evidence that the
-same documented workflow - not a brand-new set of prompts - produced it.
-
-## What you should find
-- CNB Streaming Rewards Co-Brand Credit (PRG-203) and CNB Subscription Box Co-Brand Debit
-  (PRG-211) are the cases most likely to be missed: both have recurring billing (looks excluded
-  under 8.1) but are "Not Ready" on 3DS authentication and accept card-not-present transactions, so
-  Section 8.2 pulls their first-use charges back into scope, and the tracker's own Readiness_Flag
-  already shows them "At Risk."
-- CNB Private Label Retail Card - Timberline Outdoors, CNB Prepaid Gift Card, and CNB Government
-  Benefits Prepaid are correctly fully excluded under Section 8.3 - no card-not-present channel at
-  all. Confirm your brief does not flag these as action items.
-- The ThirdPartyX Processing contract renewal on CNB Fleet Commercial Card (Open Items sheet)
-  predates this advisory and should not be folded into advisory-driven actions.
-
-## Troubleshooting
-- If the Analyst agent does not pick up the tracker, confirm it is staged and referenced by its
-  exact file and sheet name.
-- If Copilot concludes a recurring-billing program is fully excluded, ask it to quote Section 8.2
-  directly before accepting that conclusion.
-- If the reused template feels like a forced fit for this advisory, note specifically where it
-  strains - that is useful input for Step 6's skill definition, not a sign you did something wrong.
-
-## Facilitator debrief questions
-- Did the same workflow catch the new bulletin's hidden exception without being told where to
-  look?
-- Where did the Analyst agent add more value than plain Copilot Chat would have?
-- Does your Step 6 skill definition genuinely cover both bulletins, or is it quietly still specific
-  to one of them?
-- What would have to be true before your team would trust this as a standing skill rather than
-  something you personally re-run each time?
-
-## Optional stretch (not required, not timed): sketch an agent
-If you finish early, extend your Step 6 skill definition into a short agent sketch: a name, a
-one-sentence description, instructions that encode the same trigger/steps/schema/guardrails, the
-knowledge sources it would need, and two or three sample invocation prompts. Flag anything that
-would need Compliance or IT sign-off before it could go further than a sketch.
-
-This is explicitly optional. Completing Steps 1-6 is a full, successful lab. Do not feel behind if
-you do not reach this section - it exists for people who finish early and want to keep going, not
-as a required deliverable.
-
-## Relative links to resource files
 - [Lab_Solstice_Network_Advisory_SPN-2027-0063.docx](Lab_Solstice_Network_Advisory_SPN-2027-0063.docx)
 - [Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx](Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx)
 - [Lab_Solstice_Distribution_Correspondence.docx](Lab_Solstice_Distribution_Correspondence.docx)
 - [Bulletin_Impact_Brief_Template.docx](Bulletin_Impact_Brief_Template.docx)
+
+Attach or reference the named files in each step. If Copilot cannot access a file, resolve access before relying on its response. Use only the fictional lab data.
+
+**Important:** Copilot's output is a draft, not a policy or legal determination. Verify source references, dates, scope, owners, and communications before using or sending them.
+
+## Step 1: Extract the advisory requirements - 5 minutes
+
+In **Copilot Chat**, attach the Solstice advisory and paste:
+
+```text
+Act as a Lead Business Execution Consultant at Cornerstone National Bank.
+
+Read Lab_Solstice_Network_Advisory_SPN-2027-0063.docx and extract the implementation requirements into a table with these columns:
+
+1. Effective date or deadline
+2. Affected products or transactions
+3. Dispute impact
+4. Fraud-liability impact
+5. Required action
+6. Owner
+7. Dependency
+8. Open question
+
+Include every relevant date and distinguish each deadline from its effective date. Identify the source section for each entry. Review all of Section 8, including Sections 8.1, 8.2, and 8.3, and explain any exceptions or limitations.
+
+Quote the exact language needed to understand those exceptions. If an owner, action, date, or other detail is not stated, mark it "Not specified" rather than inventing it. Separate facts stated in the advisory from your interpretations.
+```
+
+Keep this chat open.
+
+## Step 2: Cross-reference programs with Analyst - 6 minutes
+
+Open the built-in **Analyst** agent. Attach both the advisory and the program tracker, then paste:
+
+```text
+Act as a Lead Business Execution Consultant assessing a card-network advisory.
+
+Use Lab_Solstice_Network_Advisory_SPN-2027-0063.docx and Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx to identify potentially affected CNB programs.
+
+For each program, show:
+- Program name and ID
+- Whether it accepts card-not-present transactions
+- Whether recurring or subscription billing is indicated
+- Potential dispute-window impact
+- Potential fraud-liability impact
+- Authentication readiness and the existing Readiness_Flag, where available
+- Recommended follow-up and the evidence supporting it
+
+Pay particular attention to the interaction between Sections 8.1, 8.2, and 8.3. Do not assume that an exception to one requirement excludes a program from every requirement.
+
+Cite the advisory section and tracker sheet and row or other identifying details for each conclusion. Distinguish the tracker's existing risk flag from your own assessment. Identify missing or ambiguous data and any tracker items that appear unrelated to this advisory. Do not invent values.
+```
+
+Copy the Analyst response. Return to your original Copilot Chat and paste the response into that conversation so it is available for the next step.
+
+## Step 3: Challenge and validate - 5 minutes
+
+In the original chat, with the advisory and tracker accessible, paste:
+
+```text
+Challenge the advisory extraction and the Analyst findings in this conversation.
+
+1. Check whether any recurring or subscription program was treated as fully excluded when the advisory applies a requirement to some of its transactions.
+2. Check whether programs with no card-not-present channel were incorrectly included.
+3. Identify dates, scope decisions, readiness claims, owners, or actions that lack supporting evidence.
+4. Identify any tracker item that was mistakenly treated as a new advisory-driven requirement.
+
+For each issue, provide the original conclusion, the correction or open question, and the exact advisory section or tracker location supporting it. Quote the relevant wording from Sections 8.1, 8.2, and 8.3 where needed. Separate sourced facts from interpretation. Do not resolve missing information by guessing.
+```
+
+**Human checkpoint:** Compare the disputed findings with the source files. Correct any unsupported conclusion before continuing. Keep unresolved items marked as open questions.
+
+## Step 4: Create the impact brief - 7 minutes
+
+In the same chat, attach or reference the brief template along with the advisory and tracker, then paste:
+
+```text
+Using the verified findings and corrections in this conversation, draft a Bulletin Impact Brief for Solstice Payments Network Advisory SPN-2027-0063.
+
+Follow the structure in Bulletin_Impact_Brief_Template.docx. Include:
+- An executive summary
+- Effective dates and deadlines
+- Affected and excluded programs, with the basis for each conclusion
+- Dispute and fraud-liability impacts
+- Risks, dependencies, and open questions
+- An implementation checklist
+- Resource intake requirements
+
+Keep the implementation checklist separate from resource intake requirements. Cite the advisory sections and tracker locations for material claims. Clearly mark proposed actions as recommendations, and mark unknown owners, dates, or resource needs as "To be confirmed." Do not introduce unsupported facts.
+```
+
+Open **Bulletin_Impact_Brief_Template.docx** in Word. Save a working copy and place the draft in the appropriate sections. Review the most consequential dates, scope decisions, and open questions against the sources.
+
+## Step 5: Draft communications - 2 minutes
+
+In the same chat, attach or reference the correspondence file and paste:
+
+```text
+Using the verified findings in this conversation and Lab_Solstice_Distribution_Correspondence.docx, draft:
+
+1. A concise internal update to Sergio Alvarado summarizing the relevant dates, potentially affected programs, key risks, proposed owners where supported, and open questions.
+2. A short note to the dispute processor requesting confirmation of readiness and any dependencies.
+
+Use the correspondence for context and tone. Do not invent commitments, owners, dates, or recipient details. Label both messages as drafts for human review; do not send them.
+```
+
+Review the drafts. **Do not send them as part of this lab.**
+
+## Completion checklist
+
+- Extracted the advisory requirements and exceptions.
+- Used **Analyst** to assess the program tracker.
+- Challenged and checked the scope conclusions against the sources.
+- Prepared a draft impact brief and two draft communications.
+- Clearly marked unknowns and items requiring human review.
+
+## Optional stretch: Create a reusable skill
+
+This is **not required** for the 25-minute lab. In Copilot Chat, paste:
+
+```text
+Turn the advisory-review workflow we just completed into a reusable skill definition for a future card-network advisory.
+
+Include a name, purpose, trigger, required inputs, step-by-step instructions, output schema, source-validation checks, and human-review guardrails. Generalize the instructions so they do not depend on Solstice or this specific advisory. Clearly identify any configuration or approval needed before using the skill in a live banking environment.
+```
+
+If your organization supports skill creation, use the result as a draft for its approved creation process.
+
+## Optional stretch: Design a custom agent
+
+This is **not required** for the 25-minute lab. Paste:
+
+```text
+Draft a design for a custom agent that helps a banking team assess card-network advisories.
+
+Provide a name, description, instructions, suggested knowledge sources, three example prompts, and guardrails for citations, missing information, sensitive data, and human approval. The agent must not make final policy decisions or send communications automatically. Identify approvals needed before deployment.
+```
+
+Create or configure an agent only if your organization permits it; otherwise, keep the design as a draft.
