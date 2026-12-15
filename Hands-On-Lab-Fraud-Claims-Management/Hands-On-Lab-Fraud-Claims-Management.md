@@ -21,11 +21,17 @@ Have access to Microsoft 365 Copilot Chat, Word, Excel, and the **Analyst** agen
 
 Attach or reference the named files in each step. If Copilot cannot access a file, resolve access before relying on its response. Use only the fictional lab data.
 
+**Copying prompts:** On GitHub, hover over a prompt block and select the copy icon in its upper-right corner, then paste into Copilot. If the icon is unavailable, select and copy the prompt text.
+
 **Important:** Copilot's output is a draft, not a policy or legal determination. Verify source references, dates, scope, owners, and communications before using or sending them.
 
 ## Step 1: Extract the advisory requirements - 5 minutes
 
-In **Copilot Chat**, attach the Solstice advisory and paste:
+In **Copilot Chat**, attach or reference:
+
+- `Lab_Solstice_Network_Advisory_SPN-2027-0063.docx`
+
+**Copy prompt:**
 
 ```text
 Act as a Lead Business Execution Consultant at Cornerstone National Bank.
@@ -50,7 +56,12 @@ Keep this chat open.
 
 ## Step 2: Cross-reference programs with Analyst - 6 minutes
 
-Open the built-in **Analyst** agent. Attach both the advisory and the program tracker, then paste:
+Open the built-in **Analyst** agent. Attach or reference both files:
+
+- `Lab_Solstice_Network_Advisory_SPN-2027-0063.docx`
+- `Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx`
+
+**Copy prompt:**
 
 ```text
 Act as a Lead Business Execution Consultant assessing a card-network advisory.
@@ -75,7 +86,14 @@ Copy the Analyst response. Return to your original Copilot Chat and paste the re
 
 ## Step 3: Challenge and validate - 5 minutes
 
-In the original chat, with the advisory and tracker accessible, paste:
+In the original **Copilot Chat** conversation, attach or reference:
+
+- `Lab_Solstice_Network_Advisory_SPN-2027-0063.docx`
+- `Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx`
+
+Use the extraction and the Analyst response already in the conversation.
+
+**Copy prompt:**
 
 ```text
 Challenge the advisory extraction and the Analyst findings in this conversation.
@@ -92,7 +110,13 @@ For each issue, provide the original conclusion, the correction or open question
 
 ## Step 4: Create the impact brief - 7 minutes
 
-In the same chat, attach or reference the brief template along with the advisory and tracker, then paste:
+In the same chat, attach or reference:
+
+- `Lab_Solstice_Network_Advisory_SPN-2027-0063.docx`
+- `Lab_CNB_Dispute_Chargeback_Program_Tracker.xlsx`
+- `Bulletin_Impact_Brief_Template.docx`
+
+**Copy prompt:**
 
 ```text
 Using the verified findings and corrections in this conversation, draft a Bulletin Impact Brief for Solstice Payments Network Advisory SPN-2027-0063.
@@ -113,7 +137,13 @@ Open **Bulletin_Impact_Brief_Template.docx** in Word. Save a working copy and pl
 
 ## Step 5: Draft communications - 2 minutes
 
-In the same chat, attach or reference the correspondence file and paste:
+In the same chat, attach or reference:
+
+- `Lab_Solstice_Distribution_Correspondence.docx`
+
+Use the verified findings already in the conversation.
+
+**Copy prompt:**
 
 ```text
 Using the verified findings in this conversation and Lab_Solstice_Distribution_Correspondence.docx, draft:
@@ -136,7 +166,9 @@ Review the drafts. **Do not send them as part of this lab.**
 
 ## Optional stretch: Create a reusable skill
 
-This is **not required** for the 25-minute lab. In Copilot Chat, paste:
+This is **not required** for the 25-minute lab. In the same Copilot Chat conversation, no additional file is needed; use the workflow already in the conversation.
+
+**Copy prompt:**
 
 ```text
 Turn the advisory-review workflow we just completed into a reusable skill definition for a future card-network advisory.
@@ -148,7 +180,9 @@ If your organization supports skill creation, use the result as a draft for its 
 
 ## Optional stretch: Design a custom agent
 
-This is **not required** for the 25-minute lab. Paste:
+This is **not required** for the 25-minute lab. No file is needed for this conceptual exercise.
+
+**Copy prompt:**
 
 ```text
 Draft a design for a custom agent that helps a banking team assess card-network advisories.
